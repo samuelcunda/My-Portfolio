@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Cunda</title>
+<meta name="description" content="Portfólio de Samuel Cunda, estudante de técnico em informática que cria sites e sistemas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:dark;--bg:#0a0810;--panel:#16111f;--line:#2e2640;--ink:#f3effb;--gray:#aca5bb;--roxo:#7c4ded;--lilas:#c4a6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:21px;letter-spacing:-.015em}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lilas);outline-offset:3px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+.lead{color:var(--gray);margin-top:14px}
+
+/* Abertura */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:min(100svh,860px);overflow:clip}
+.txt{display:flex;flex-direction:column;padding:24px 24px 48px max(5vw,20px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{padding:10px 0;text-decoration:none;font-size:16px;font-weight:500;color:var(--gray)}
+nav a:hover{color:var(--lilas)}
+.hi{margin:auto 0;padding:40px 0}
+h1 small{display:block;font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.01em;color:var(--gray);margin-bottom:14px}
+h1 b{display:block;font-weight:700;font-size:clamp(72px,11.4vw,152px);line-height:.98;letter-spacing:-.045em}
+.hi p{margin-top:26px;font-size:19px;color:var(--gray);max-width:34ch}
+.go{display:inline-block;margin:28px 8px 0 0;padding:12px 22px;border:1px solid var(--roxo);border-radius:8px;background:var(--roxo);color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.go.b{background:none;border-color:#4a3d66}
+.go.b:hover{background:var(--panel);border-color:var(--lilas)}
+.go:hover{background:#8f64f5}
+.hero::before{content:"";position:absolute;left:52%;right:0;top:31%;height:38%;background:repeating-linear-gradient(45deg,#3b2a66 0 2px,transparent 2px 9px)}
+.txt{position:relative;z-index:1}
+.face{position:relative;display:flex;align-items:center;justify-content:center;padding:24px max(2vw,16px)}
+.face svg{display:block;width:min(100%,640px);height:auto}
+
+/* Garra que coloca o "a" */
+.slot{position:relative;display:inline-block}
+.a{display:inline-block;position:relative;z-index:1;color:var(--lilas);cursor:pointer}
+.claw{position:absolute;inset:0;z-index:2;transform:translateY(-200vh);pointer-events:none}
+.claw.tras{z-index:0}
+.a,.claw{will-change:transform}
+.claw svg{position:absolute;left:50%;top:.15em;width:.62em;margin-left:-.31em;overflow:visible}
+.claw:not(.tras)::before{content:"";position:absolute;left:50%;bottom:calc(100% + .36em);width:.035em;margin-left:-.0175em;height:150vh;background:linear-gradient(90deg,#e3e3e7 50%,#c9c9ce 50%)}
+.js .a{visibility:hidden}
+.js .play .a{visibility:visible}
+
+/* Rosto */
+.lid{transform:translateY(-26px);animation:pisca 5.2s infinite}
+@keyframes pisca{0%,95%,99%,100%{transform:translateY(-26px)}97%{transform:none}}
+
+/* Linguagens */
+.ling{background:var(--panel)}
+.cards{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards li{display:flex;flex-direction:column;align-items:center;gap:20px;padding:36px 16px 28px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px;font-weight:600;transition:border-color .2s,transform .2s}
+.cards li:hover{border-color:var(--lilas);transform:translateY(-4px)}
+.cards img{width:72px;height:72px}
+
+/* Projetos */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.proj article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.proj svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.proj div{padding:22px 24px 26px}
+.proj p{color:var(--gray);margin-top:6px}
+
+/* Sobre */
+.sobre{background:var(--panel)}
+.sobre .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:center}
+.sobre p{margin-top:18px;font-size:18px;color:#cfc8dc}
+.curso{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:26px}
+.curso p{margin-top:6px;font-size:16px;color:var(--gray)}
+.anos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:24px;font-size:14px;color:var(--gray)}
+.anos span{border-top:4px solid var(--line);padding-top:10px}
+.anos .ok{border-color:var(--roxo);color:var(--ink)}
+
+/* Contato */
+.con{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.con a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.con b{font-size:20px;font-weight:600}
+.con span{color:var(--gray);align-self:center;overflow-wrap:anywhere}
+.con a:hover b,.con a:hover span{color:var(--lilas)}
+footer{padding:28px max(5vw,20px);color:var(--gray);font-size:15px}
+footer div{max-width:1240px;margin:auto}
+
+/* Adesivos */
+body{position:relative}
+#adesivos{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:5}
+.ad{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:grab;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ad canvas{position:absolute;pointer-events:none;transform:rotate(var(--r));filter:drop-shadow(0 1px 1px #0009);transition:transform .2s,filter .2s}
+.ad:focus-visible{outline:none}
+.ad:focus-visible canvas{filter:drop-shadow(0 0 5px var(--lilas))}
+.ad.solto{cursor:grabbing}
+.ad.solto canvas{transform:rotate(var(--r)) scale(1.07);filter:drop-shadow(0 16px 12px #000a)}
+.hi .aviso{margin-top:20px;font-size:15px;max-width:25em}
+.dica{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--gray);font-size:15px}
+.dica button{min-height:44px;padding:0;border:0;background:none;color:var(--lilas);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:820px){
+ .hero,.sobre .in{grid-template-columns:minmax(0,1fr)}
+ .hero{min-height:0}
+ .txt{padding:16px 20px 32px}
+ .hi{padding:36px 0 0}
+ h1 b{font-size:clamp(72px,22vw,150px)}
+ .face svg{width:min(100%,460px)}
+ .hero::before{left:0;top:auto;bottom:110px;height:170px}
+}
+@media(max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .lid{animation:none}
+
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <nav aria-label="Principal">
+      <a href="#linguagens">Linguagens</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+    </nav>
+    <div class="hi">
+      <h1 aria-label="Oi, meu nome é Samuel Cunda">
+        <small aria-hidden="true">Oi, meu nome é</small>
+        <b aria-hidden="true">Samuel</b>
+        <b aria-hidden="true">Cund<span class="slot" id="slot"><span class="claw tras"></span><span class="a">a</span><span class="claw frente"></span></span></b>
+      </h1>
+      <p>Estudo técnico em informática e faço sites e sistemas.</p>
+      <a class="go" href="#contato">Falar comigo</a><a class="go b" href="https://github.com/samuelcunda">Ver GitHub</a>
+      <p class="aviso">Dica: os adesivos descolam. Arraste pra onde quiser. E clicando no “a” a garra volta.</p>
+    </div>
+  </div>
+  <div class="face">
+    <!-- Ilustração do Samuel, recortada em corpo e cabeça. Os olhos são desenhados por cima para seguir o mouse. -->
+    <svg id="face" viewBox="115 -10 820 820" role="img" aria-label="Ilustração do Samuel, de cabelo cacheado e camiseta preta, com olhos que seguem o mouse">
+      <clipPath id="disco"><circle cx="525" cy="400" r="400"/></clipPath>
+      <circle cx="525" cy="400" r="400" fill="#7c4ded"/>
+      <g clip-path="url(#disco)">
+        <circle cx="800" cy="130" r="300" fill="#8d63f3"/>
+        <g id="corpo"><image href="img/corpo.webp" width="1048" height="788"/><rect x="60" y="780" width="920" height="40" fill="#0d1115"/></g>
+        <g id="cabeca"><image href="img/cabeca.webp" width="1048" height="788"/>
+          <g id="sobe" style="display:none"><linearGradient id="pele"><stop stop-color="#dfa391"/><stop offset=".3" stop-color="#ecb092"/><stop offset="1" stop-color="#efb595"/></linearGradient><filter id="macio"><feGaussianBlur stdDeviation="1"/></filter><g filter="url(#macio)"><path d="M400 325.8C400 325.8 406.7 316.4 410 313.3C413.3 310.2 416.7 308.7 420 307.2C423.3 305.7 426.7 304.9 430 304.2C433.3 303.5 436.7 303.2 440 303.2C443.3 303.2 446.1 303.3 450 304C453.9 304.7 458.9 306.3 463.3 307.3C467.8 308.4 472.3 309.4 476.7 310.3C481.1 311.2 486.4 311.6 490 312.7C493.6 313.8 496.1 315 498.3 317C500.5 319 501.9 322 503.3 324.7C504.7 327.4 506.7 333.3 506.7 333.3C506.7 333.3 497.8 332.6 493.3 332C488.9 331.4 485 330.9 480 329.7C475 328.5 468.3 326.5 463.3 325C458.3 323.5 454.4 321.8 450 320.8C445.6 319.8 441.1 319.1 436.7 318.8C432.3 318.6 427.5 318.8 423.3 319.3C419.1 319.8 415.6 320.6 411.7 321.7C407.8 322.8 400 325.8 400 325.8Z" fill="url(#pele)" stroke="url(#pele)" stroke-width="4.4" stroke-linejoin="round"/><path d="M462 325L480 316H498L509 336L494 335.5L479 333Z" fill="#a86b69"/></g><path id="sobr" d="M400 325.8C400 325.8 406.7 316.4 410 313.3C413.3 310.2 416.7 308.7 420 307.2C423.3 305.7 426.7 304.9 430 304.2C433.3 303.5 436.7 303.2 440 303.2C443.3 303.2 446.1 303.3 450 304C453.9 304.7 458.9 306.3 463.3 307.3C467.8 308.4 472.3 309.4 476.7 310.3C481.1 311.2 486.4 311.6 490 312.7C493.6 313.8 496.1 315 498.3 317C500.5 319 501.9 322 503.3 324.7C504.7 327.4 506.7 333.3 506.7 333.3C506.7 333.3 497.8 332.6 493.3 332C488.9 331.4 485 330.9 480 329.7C475 328.5 468.3 326.5 463.3 325C458.3 323.5 454.4 321.8 450 320.8C445.6 319.8 441.1 319.1 436.7 318.8C432.3 318.6 427.5 318.8 423.3 319.3C419.1 319.8 415.6 320.6 411.7 321.7C407.8 322.8 400 325.8 400 325.8Z" fill="#050203"/></g>
+          <g><clipPath id="oe"><path d="M435.5 355C443 350.5 452 347.5 464 347C477 347 488 351.5 499 362C485 364 472 363.8 461 362.8C450 361.5 441 359 435.5 355Z"/></clipPath><g clip-path="url(#oe)"><path d="M435.5 355C443 350.5 452 347.5 464 347C477 347 488 351.5 499 362C485 364 472 363.8 461 362.8C450 361.5 441 359 435.5 355Z" fill="#f4f1f4"/><g class="iris"><circle cx="465" cy="354.5" r="15" fill="#150d0e"/><circle cx="465" cy="355.5" r="12" fill="#3d2c2a"/><circle cx="465" cy="354.5" r="7" fill="#0c0708"/><circle cx="470" cy="351" r="2.7" fill="#fff"/></g><rect class="lid" x="420" y="332.5" width="90" height="34" fill="#dda287" stroke="#150d0e" stroke-width="4"/></g></g>
+          <g><clipPath id="od"><path d="M581 369C588 362 600 356.5 613 356.5C626 357 637 361.5 646 367.5C638 371.5 627 374 613 374.3C600 374 589 372 581 369Z"/></clipPath><g clip-path="url(#od)"><path d="M581 369C588 362 600 356.5 613 356.5C626 357 637 361.5 646 367.5C638 371.5 627 374 613 374.3C600 374 589 372 581 369Z" fill="#f4f1f4"/><g class="iris"><circle cx="613" cy="364" r="15.5" fill="#150d0e"/><circle cx="613" cy="365" r="12.5" fill="#3d2c2a"/><circle cx="613" cy="364" r="7" fill="#0c0708"/><circle cx="619" cy="361" r="2.7" fill="#fff"/></g><rect class="lid" x="568" y="342" width="90" height="34" fill="#dda287" stroke="#150d0e" stroke-width="4"/></g></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band ling" id="linguagens">
+  <div class="in">
+    <h2>Linguagens</h2>
+    <p class="lead">As tecnologias que eu sei usar.</p>
+    <ul class="cards">
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="72" height="72">JavaScript</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="72" height="72">PHP</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="72" height="72">Java</li>
+      <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="72" height="72">Python</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="projetos">
+  <div class="in">
+    <h2>Projetos</h2>
+    <!-- TROCAR: colocar aqui os dois projetos do Samuel (nome, descrição, linguagens, link, print) -->
+    <div class="proj">
+      <article>
+        <svg viewBox="0 0 560 280" aria-hidden="true"><rect width="560" height="280" fill="#120d1c"/><rect x="70" y="44" width="420" height="260" rx="10" fill="#1d1630" stroke="#3b2d5c"/><path d="M70 76H490" stroke="#3b2d5c"/><g fill="#4d3c78"><circle cx="90" cy="60" r="4"/><circle cx="104" cy="60" r="4"/><circle cx="118" cy="60" r="4"/></g><rect x="98" y="104" width="150" height="16" rx="4" fill="#c4a6ff"/><g fill="#3b2d5c"><rect x="98" y="134" width="180" height="8" rx="4"/><rect x="98" y="150" width="150" height="8" rx="4"/></g><rect x="98" y="176" width="78" height="24" rx="6" fill="#7c4ded"/><rect x="312" y="104" width="150" height="96" rx="8" fill="#2f2350"/><g fill="#2a2044"><rect x="98" y="226" width="112" height="60" rx="6"/><rect x="224" y="226" width="112" height="60" rx="6"/><rect x="350" y="226" width="112" height="60" rx="6"/></g></svg>
+        <div><h3>Primeiro projeto</h3><p>Em breve.</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 560 280" aria-hidden="true"><rect width="560" height="280" fill="#120d1c"/><rect x="70" y="44" width="420" height="260" rx="10" fill="#1d1630" stroke="#3b2d5c"/><path d="M70 76H490M172 76V304" stroke="#3b2d5c"/><g fill="#4d3c78"><circle cx="90" cy="60" r="4"/><circle cx="104" cy="60" r="4"/><circle cx="118" cy="60" r="4"/></g><rect x="88" y="98" width="66" height="12" rx="4" fill="#7c4ded"/><g fill="#3b2d5c"><rect x="88" y="124" width="54" height="8" rx="4"/><rect x="88" y="144" width="60" height="8" rx="4"/><rect x="88" y="164" width="46" height="8" rx="4"/></g><rect x="194" y="98" width="110" height="12" rx="4" fill="#c4a6ff"/><rect x="418" y="94" width="52" height="20" rx="5" fill="#7c4ded"/><g fill="#2a2044"><rect x="194" y="130" width="276" height="26" rx="5"/><rect x="194" y="164" width="276" height="26" rx="5"/><rect x="194" y="198" width="276" height="26" rx="5"/><rect x="194" y="232" width="276" height="26" rx="5"/></g><g fill="#5a458c"><rect x="206" y="139" width="80" height="8" rx="4"/><rect x="206" y="173" width="104" height="8" rx="4"/><rect x="206" y="207" width="66" height="8" rx="4"/><rect x="206" y="241" width="92" height="8" rx="4"/></g></svg>
+        <div><h3>Segundo projeto</h3><p>Em breve.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sobre" id="sobre">
+  <div class="in">
+    <div>
+      <h2>Sobre mim</h2>
+      <p>Sou o Samuel Cunda de Freitas e estudo técnico em informática. Gosto de criar sites e sistemas, e é com isso que quero trabalhar.</p>
+      <p>Estou aberto a vagas e a projetos como freelancer.</p>
+    </div>
+    <div class="curso">
+      <h3>Técnico em Informática</h3>
+      <p>Formatura em 2027</p>
+      <div class="anos"><span class="ok">1º ano</span><span class="ok">2º ano</span><span>3º ano</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contato">
+  <div class="in">
+    <h2>Vamos conversar</h2>
+    <ul class="con">
+      <li><a href="https://wa.me/5551995100782"><b>WhatsApp</b><span>+55 51 99510-0782</span></a></li>
+      <li><a href="mailto:cundasamuel@gmail.com"><b>Email</b><span>cundasamuel@gmail.com</span></a></li>
+      <li><a href="https://github.com/samuelcunda"><b>GitHub</b><span>samuelcunda</span></a></li>
+      <!-- TROCAR: pelo link direto do perfil. Por enquanto abre a busca pelo nome. -->
+      <li><a href="https://www.linkedin.com/search/results/people/?keywords=Samuel%20Cunda%20de%20Freitas"><b>LinkedIn</b><span>Samuel Cunda de Freitas</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="dica"><span>Samuel Cunda, 2026</span><span>Os adesivos descolam: arraste pra onde quiser.</span><button id="arruma" type="button">Colocar tudo no lugar</button><button id="som" type="button" aria-pressed="true">Som ligado</button></div></footer>
+<div id="adesivos" role="group" aria-label="Adesivos que dá para mover pela página"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Garra da abertura: desenho chapado em cinza, cada peça com um lado claro e um escuro
+const svgGarra = miolo => `<svg viewBox="0 0 100 130" fill="none" aria-hidden="true">${miolo}</svg>`;
+const dedo = `<path d="M-1 34Q4 26 13 30L16 36L6 60L31 115L27 116L-9 61Z" fill="#c6c6cb"/><path d="M-1 34L5 38L-1 60L29 115.5L27 116L-9 61Z" fill="#a2a2a9"/><circle cx="6" cy="36" r="3" fill="#e6e6ea" stroke="#77777f" stroke-width="1.3"/><circle cx="6" cy="36" r=".9" fill="#5c5c64"/>`;
+const haste = '<path d="M38 -34L6 36L50 23" stroke="#b4b4ba" stroke-width="4.5" stroke-linejoin="round"/>';
+const espelho = s => `<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
+document.querySelector('.claw.tras').innerHTML = svgGarra('<g class="T"><path d="M43 26H57L58 62Q56 92 51 116H49Q44 92 42 62Z" fill="#8b8b93"/><path d="M50 26H57L58 62Q56 92 51 116H50Z" fill="#75757d"/></g>');
+document.querySelector('.claw.frente').innerHTML = svgGarra(`<g transform="translate(50 -8) scale(.8) translate(-50 8)"><path d="M42 -78C28 -92 27 -120 27 -150V-2500" stroke="#6d6a78" stroke-width="2"/></g>
+${haste}${espelho(haste)}
+<path d="M47.5 -8H52.5V20H47.500Z" fill="#b4b4ba"/>
+<g transform="translate(50 -8) scale(.8) translate(-50 8)"><path d="M36 -12H64Q63 2 50 2Q37 2 36 -12Z" fill="#cfcfd4"/><path d="M50 -12H64Q63 2 50 2Z" fill="#b9b9bf"/>
+<path d="M46.5 -104H53.5L56 -84Q58 -76 65 -70H35Q42 -76 44 -84Z" fill="#e3e3e7"/><path d="M50 -104H53.5L56 -84Q58 -76 65 -70H50Z" fill="#c9c9ce"/>
+<path d="M34 -66H66V-16H34Z" fill="#e3e3e7"/><path d="M50 -66H66V-16H50Z" fill="#c9c9ce"/>
+<rect x="32" y="-71" width="36" height="7" rx="3.5" fill="#8f8f97"/><rect x="32" y="-18" width="36" height="7" rx="3.5" fill="#8f8f97"/></g>
+<rect x="41" y="17" width="18" height="10" rx="2" fill="#85858d"/>
+<g class="L">${dedo}</g>${espelho(`<g class="R">${dedo}</g>`)}`);
+
+// Movimento: os olhos e a cabeça seguem o mouse e o corpo respira
+const iris = document.querySelectorAll('.iris'), alvo = { x: 0, y: 0 }, c = { x: 0, y: 0 };
+let ergueu = 0, visivel = true;
+function olhar(px, py) {
+  const r = $('face').getBoundingClientRect();
+  const dx = px - (r.left + r.width * .5), dy = py - (r.top + r.height * .5), d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 320);
+  alvo.x = dx / d * f; alvo.y = dy / d * f;
+}
+// Levanta uma sobrancelha: sobe rápido, segura e desce devagar
+function erguer() { if (!calmo) ergueu = performance.now(); }
+function sobrancelha(t) {
+  const d = ergueu ? t - ergueu : 1e9, suave = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  const f = suave(d / 150) * (1 - suave((d - 900) / 320));
+  $('sobe').style.display = f > .001 ? '' : 'none';
+  $('sobr').setAttribute('transform', `translate(0 ${-9 * f}) rotate(${1.2 * f} 506 331)`);
+}
+function quadro(t) {
+  requestAnimationFrame(quadro);
+  if (!visivel) return;
+  const k = calmo ? 1 : .11, s = calmo ? 0 : t / 1000;
+  c.x += (alvo.x - c.x) * k; c.y += (alvo.y - c.y) * k;
+  const resp = Math.sin(s * 1.9) * 2, { x, y } = c;
+  $('corpo').setAttribute('transform', `translate(${x * 2} ${resp})`);
+  $('cabeca').setAttribute('transform', `translate(${x * 6} ${y * 4 + resp * 1.4}) rotate(${x * 1.6 + Math.sin(s * 1.1) * .6} 520 600)`);
+  sobrancelha(t);
+  iris.forEach(e => e.setAttribute('transform', `translate(${x * 10} ${y * 3.5})`));
+}
+new IntersectionObserver(e => visivel = e[0].isIntersecting).observe($('face'));
+requestAnimationFrame(quadro);
+
+let abertura = false;
+const segue = e => { if (!abertura) olhar(e.clientX, e.clientY); };
+addEventListener('pointermove', segue);
+addEventListener('pointerdown', segue);
+addEventListener('touchmove', e => segue(e.touches[0]), { passive: true });
+$('face').addEventListener('click', erguer);
+// Som da garra: um motor que acompanha a velocidade e batidas de metal
+let motor;
+const toca = () => som && audio && audio.state === 'running';
+function giraMotor(v) {
+  if (!toca()) { if (motor) motor.v.gain.value = 0; return; }
+  const t = audio.currentTime;
+  if (!motor) {
+    const v = audio.createGain(), f = audio.createBiquadFilter(), treme = audio.createGain(), lfo = audio.createOscillator(), fr = audio.createBiquadFilter(), vr = audio.createGain(), r = audio.createBufferSource();
+    v.gain.value = 0; f.type = 'lowpass'; f.frequency.value = 1500; treme.gain.value = .75; lfo.frequency.value = 27;
+    const prof = audio.createGain(); prof.gain.value = .25; lfo.connect(prof).connect(treme.gain);
+    const osc = [['sawtooth', 1, .3], ['square', 2.02, .1], ['triangle', 7.1, .16]].map(([tipo, m, g]) => {
+      const o = audio.createOscillator(), a = audio.createGain(); o.type = tipo; a.gain.value = g; o.connect(a).connect(f); o.start(); return [o, m];
+    });
+    r.buffer = chiado; r.loop = true; fr.type = 'bandpass'; fr.frequency.value = 2100; fr.Q.value = 1.5; vr.gain.value = .22;
+    r.connect(fr).connect(vr).connect(treme); f.connect(treme).connect(v).connect(audio.destination); r.start(); lfo.start();
+    motor = { v, osc, lfo, fontes: [r, lfo, ...osc.map(o => o[0])] };
+  }
+  const f = Math.min(1, v / 3);
+  motor.v.gain.setTargetAtTime(v > .05 ? .2 + f * .16 : 0, t, .035);
+  for (const [o, m] of motor.osc) o.frequency.setTargetAtTime((62 + f * 58) * m, t, .06);
+  motor.lfo.frequency.setTargetAtTime(16 + f * 16, t, .06);
+}
+function paraMotor() { if (motor) { for (const s of motor.fontes) s.stop(); motor.v.disconnect(); motor = null; } }
+function metal(base, vol, dur) {
+  if (!toca()) return;
+  const t = audio.currentTime;
+  [1, 2.32, 3.87, 5.61, 8.13].forEach((m, i) => {
+    const o = audio.createOscillator(), v = audio.createGain(), d = dur / (1 + i * .5);
+    o.frequency.value = base * m * (.985 + Math.random() * .03);
+    v.gain.setValueAtTime(vol * [.3, .26, .2, .12, .07][i], t); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(v).connect(audio.destination); o.start(t); o.stop(t + d + .02);
+  });
+  sopro('bandpass', 3800, 1500, .035, vol * .9);
+}
+function baque(vol) { if (toca()) { tom(140, 48, .16, vol); sopro('lowpass', 900, 200, .08, vol); } }
+
+// Cada passo: [segundos, altura em em (null = fora da tela), abertura das hastes, carrega o "a"?]
+const ENTREGA = [[.7, -.35, 0, 1], [.12, -.35, 0, 1], [.28, -.06, 0, 1], [.05, -.06, 0, 1], [.2, -.06, 1, 0], [.55, null, .5, 0]];
+const BUSCA = [[.55, 0, 1, 0], [.06, 0, 1, 0], [.18, 0, 0, 1], [.32, -.45, 0, 1], [.1, -.45, 0, 1], [.32, -.06, 0, 1], [.05, -.06, 0, 1], [.2, -.06, 1, 0], [.55, null, .5, 0]];
+// velocidade de motor: acelera, segue constante e freia
+const curso = u => { const r = .16, v = 1 / (1 - r); return u < r ? v * u * u / (2 * r) : u > 1 - r ? 1 - v * (1 - u) ** 2 / (2 * r) : v * (u - r / 2); };
+
+function opera(passos) {
+  if (abertura || calmo) return;
+  abertura = true;
+  const slot = $('slot'), letra = slot.querySelector('.a'), garras = [...slot.querySelectorAll('.claw')], corpo = slot.querySelector('.frente svg');
+  const L = slot.querySelector('.L'), R = slot.querySelector('.R'), T = slot.querySelector('.T');
+  const em = parseFloat(getComputedStyle(slot).fontSize), alto = slot.getBoundingClientRect().top + scrollY, fora = -(alto / em + 1.2);
+  let i = 0, u = 0, de = fora, y = fora, ab = passos[0][2], abV = 0, ang = .018, angV = .03, mola = 0, molaV = 0, junto = passos[0][3];
+  let ly = junto ? fora : 0, lv = 0, la = 0, caindo = false, quicou = false, ultimo = 0;
+  for (const e of [letra, ...garras]) e.style.transformOrigin = `50% ${-(alto + em * .4)}px`;
+  const quadroGarra = agora => {
+    const total = ultimo ? Math.min(.05, (agora - ultimo) / 1000) : .016; ultimo = agora;
+    let passo = passos[i];
+    const yAntes = y;
+    u += total;
+    const ate = passo[1] ?? fora;
+    y = de + (ate - de) * curso(Math.min(1, u / passo[0]));
+    const vel = Math.abs(y - yAntes) / total;
+    giraMotor(vel);
+    if (vel > 1 && Math.random() < total * 16) metal(900 + Math.random() * 900, .035, .05);
+    if (u >= passo[0]) {
+      const andou = Math.abs(ate - de);
+      i++; u = 0; de = y = ate;
+      if (i === passos.length) {
+        paraMotor(); abertura = false; alvo.x = -.25; alvo.y = 0;
+        letra.style.transform = ''; for (const g of garras) g.style.transform = '';
+        return;
+      }
+      const prox = passos[i];
+      if (andou > .3 && prox[1] === passo[1]) { molaV += Math.min(2.2, andou * .7); angV += .05; metal(310, .3, .3); }
+      if (prox[2] !== passo[2] && prox[1] !== null) { metal(prox[2] ? 620 : 470, .5, .38); molaV -= .5; }
+      if (passo[3] && !prox[3]) { caindo = true; quicou = false; ly = y + mola; lv = 0; la = ang; }
+      passo = prox;
+    }
+    // balanço do cabo, tranco da freada e hastes com peso, em passos curtos para não depender da tela
+    const freio = passo[1] !== null && passo[1] > -.2 ? .8 : .25;
+    for (let n = 0; n < 8; n++) {
+      const dt = total / 8;
+      angV += (-18 * ang - 2 * freio * 4.2 * angV) * dt; ang += angV * dt;
+      molaV += (-900 * mola - 9 * molaV) * dt; mola += molaV * dt;
+      abV += ((passo[2] - ab) * 1500 - abV * 44) * dt; ab += abV * dt;
+      if (caindo) {
+        lv += 26 * dt; ly += lv * dt;
+        if (ly >= 0) { ly = 0; if (!quicou) { quicou = true; baque(.5); erguer(); } lv = lv > .5 ? -lv * .28 : 0; if (!lv) { caindo = false; la = 0; } }
+        la *= 1 - Math.min(1, dt * 14);
+      }
+    }
+    junto += ((passo[3] ? 1 : 0) - junto) * Math.min(1, total * 32);
+    const yg = y + mola;
+    for (const g of garras) g.style.transform = `rotate(${ang}rad) translateY(${yg}em)`;
+    letra.style.transform = passo[3] ? `rotate(${ang * junto}rad) translateY(${yg * (yg > -.1 ? junto : 1)}em)` : `rotate(${la}rad) translateY(${ly}em)`;
+    L.setAttribute('transform', `rotate(${ab * 20} 6 36)`); R.setAttribute('transform', `rotate(${ab * 20} 6 36)`);
+    T.setAttribute('transform', `translate(0 ${-ab * 9})`);
+    const r = corpo.getBoundingClientRect();
+    olhar(r.left + r.width / 2, r.top + r.height / 2);
+    requestAnimationFrame(quadroGarra);
+  };
+  quadroGarra(performance.now());
+  slot.classList.add('play');
+}
+// Abertura: espera a fonte carregar e solta a garra. Os olhos acompanham.
+let comecou = false;
+function comeca() {
+  if (comecou) return;
+  comecou = true;
+  if (calmo) { $('slot').classList.add('play'); return; }
+  liga();
+  opera(ENTREGA);
+}
+// O navegador só deixa sair som depois do primeiro clique ou tecla
+for (const n of ['pointerup', 'keydown']) addEventListener(n, () => { if (abertura) liga(); });
+document.querySelector('.slot .a').addEventListener('click', () => { liga(); opera(BUSCA); });
+document.fonts.ready.then(comeca);
+setTimeout(comeca, 1500);
+
+
+// Adesivos: posição guardada como [seção, x de 0 a 1, y de 0 a 1] do centro, para funcionar em qualquer tela
+// nome: [descrição, giro, largura no computador, posição no computador, largura no celular, posição no celular]
+const pecas = {
+  moletom:  ['Samuel de moletom e boné programando', -5, 210, ['.hero', .485, .87], 94, ['.hero', .865, .275]],
+  codando:  ['Samuel programando no notebook', 4, 220, ['#linguagens', .84, .2], 96, ['#linguagens', .85, .085]],
+  raiva:    ['Samuel passando raiva no notebook', -4, 200, ['#projetos', .86, .13], 110, ['#projetos', .82, .06]],
+  dormindo: ['Samuel dormindo no notebook', 5, 220, ['#contato', .52, .22], 88, ['#contato', .865, .13]]
+};
+const CHAVE = 'adesivos-samuel', camada = $('adesivos'), estreito = matchMedia('(max-width:820px)');
+const le = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
+const grava = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let salvos = le(CHAVE, {}), som = le(CHAVE + '-som', true), topo = 1;
+const modo = () => estreito.matches ? 'cel' : 'pc';
+const secoes = ['.hero', '#linguagens', '#projetos', '#sobre', '#contato'];
+
+// Sons feitos na hora, sem arquivo de áudio
+let audio, chiado;
+function liga() {
+  if (!som) return false;
+  try {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      chiado = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      const d = chiado.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (audio.state !== 'running') audio.resume();
+    return true;
+  } catch { return false; }
+}
+function sopro(tipo, de, ate, dur, vol, atraso = 0) {
+  const t = audio.currentTime + atraso, s = audio.createBufferSource(), f = audio.createBiquadFilter(), v = audio.createGain();
+  s.buffer = chiado; f.type = tipo; f.Q.value = 1.1;
+  f.frequency.setValueAtTime(de, t); f.frequency.exponentialRampToValueAtTime(ate, t + dur);
+  v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + Math.min(.006, dur / 3)); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f).connect(v).connect(audio.destination);
+  s.start(t, Math.random() * .7, dur + .02);
+}
+function tom(de, ate, dur, vol) {
+  const t = audio.currentTime, o = audio.createOscillator(), v = audio.createGain();
+  o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(ate, t + dur);
+  v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(v).connect(audio.destination); o.start(t); o.stop(t + dur + .02);
+}
+const somPuxa = f => { if (liga()) for (let i = 0; i < 2; i++) { const q = 1500 + f * 3500 + Math.random() * 1500; sopro('bandpass', q, q * 1.3, .012 + Math.random() * .02, .12 + Math.random() * .22, Math.random() * .02); } };
+const somSolta = () => { if (liga()) { sopro('bandpass', 1100, 6000, .15, .5); tom(420, 900, .06, .12); } };
+const somCola = () => { if (liga()) { sopro('lowpass', 1600, 350, .09, .6); tom(170, 70, .1, .4); } };
+
+camada.innerHTML = Object.entries(pecas).map(([n, p]) =>
+  `<button class="ad" type="button" data-n="${n}" style="--r:${p[1]}deg" aria-label="Adesivo: ${p[0]}. Use as setas para mover."><canvas></canvas></button>`).join('');
+const ads = [...camada.children], SOBRA = .4;
+function poe(ad, x, y) { ad._x = x; ad._y = y; ad.style.transform = `translate(${x - ad.offsetWidth / 2}px,${y - ad.offsetHeight / 2}px)`; }
+
+// Desenha o adesivo com a parte além da linha de dobra virada para dentro, mostrando o verso.
+// ad.f é quanto está dobrado (0 a 1) e ad.n é o lado que levanta.
+function pinta(ad) {
+  if (!ad.img.naturalWidth || !ad.offsetWidth) return;
+  const w = ad.offsetWidth, h = ad.offsetHeight, px = w * SOBRA, W = w + px * 2, H = h + px * 2, e = Math.min(3, Math.max(2, devicePixelRatio || 1));
+  const tela = ad.firstChild, g = tela.getContext('2d');
+  if (tela._w !== w || tela.width !== Math.round(W * e)) {
+    tela._w = w; tela.width = ad.verso.width = Math.round(W * e); tela.height = ad.verso.height = Math.round(H * e);
+    tela.style.cssText = `left:${-px}px;top:${-px}px;width:${W}px;height:${H}px`;
+  }
+  const base = c => { c.setTransform(e, 0, 0, e, W / 2 * e, H / 2 * e); };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tela.width, tela.height); base(g);
+  g.imageSmoothingQuality = 'high';
+  if (ad.f < .004) { g.drawImage(ad.img, -w / 2, -h / 2, w, h); return; }
+  const giro = pecas[ad.dataset.n][1] * Math.PI / 180, ang = Math.atan2(ad.n[1], ad.n[0]) - giro, cs = Math.cos(ang), sn = Math.sin(ang);
+  let max = -1e9, min = 1e9;
+  for (const [x, y] of ad.pontos) { const v = x * w * cs + y * h * sn; if (v > max) max = v; if (v < min) min = v; }
+  const d = max - ad.f * (max - min), longe = W + H;
+  g.save(); g.rotate(ang); g.beginPath(); g.rect(-longe, -longe, longe + d, longe * 2); g.clip(); g.rotate(-ang);
+  g.drawImage(ad.img, -w / 2, -h / 2, w, h); g.restore();
+  const b = ad.verso.getContext('2d');
+  b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, ad.verso.width, ad.verso.height); base(b);
+  b.save(); b.rotate(ang); b.beginPath(); b.rect(-longe, -longe, longe + d, longe * 2); b.clip();
+  b.translate(2 * d, 0); b.scale(-1, 1); b.rotate(-ang); b.drawImage(ad.img, -w / 2, -h / 2, w, h); b.restore();
+  b.save(); b.globalCompositeOperation = 'source-in'; b.rotate(ang);
+  const luz = b.createLinearGradient(d, 0, 2 * d - max - 1, 0);
+  luz.addColorStop(0, '#a9a3b8'); luz.addColorStop(.18, '#e9e6f0'); luz.addColorStop(.45, '#ffffff'); luz.addColorStop(.8, '#efecf5'); luz.addColorStop(1, '#d3cede');
+  b.fillStyle = luz; b.fillRect(-longe, -longe, longe * 2, longe * 2); b.restore();
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.shadowColor = '#000000a0'; g.shadowBlur = (4 + ad.f * 18) * e; g.shadowOffsetX = -ad.n[0] * 5 * e; g.shadowOffsetY = (4 - ad.n[1] * 3) * e;
+  g.drawImage(ad.verso, 0, 0); g.restore();
+}
+function arruma() {
+  for (const ad of ads) {
+    if (ad.mao) continue;
+    const p = pecas[ad.dataset.n], cel = modo() === 'cel', larg = p[cel ? 4 : 2];
+    ad.style.width = larg + 'px';
+    ad.style.height = larg * (ad.img.naturalHeight / ad.img.naturalWidth || .9) + 'px';
+    const [s, fx, fy] = salvos[modo()]?.[ad.dataset.n] || p[cel ? 5 : 3], e = document.querySelector(s);
+    if (e) poe(ad, fx * camada.clientWidth, e.offsetTop + fy * e.offsetHeight);
+    pinta(ad);
+  }
+}
+function cola(ad) {
+  const e = secoes.map(s => [s, document.querySelector(s)]), [s, el] = e.findLast(([, el]) => ad._y >= el.offsetTop) || e[0];
+  (salvos[modo()] ??= {})[ad.dataset.n] = [s, ad._x / camada.clientWidth, (ad._y - el.offsetTop) / el.offsetHeight];
+  grava(CHAVE, salvos);
+}
+const limita = (v, max) => Math.max(20, Math.min(max - 20, v));
+for (const ad of ads) {
+  ad.f = 0; ad.n = [.7, -.7]; ad.pontos = [[.5, -.5], [-.5, .5]]; ad.verso = document.createElement('canvas');
+  let alvoF = 0, alvoN = [.7, -.7], preso = true, mx, my, ix, iy, dx, dy, ultimo = 0, rodando = false, vx = 0, vy = 0;
+  const destino = () => [limita(mx + dx, camada.clientWidth), limita(my + scrollY + dy, camada.clientHeight)];
+  const puxada = () => Math.max(34, ad.offsetWidth * .5);
+  function passo() {
+    if (ad.mao && !preso) {
+      // solto na mão: segue o ponteiro com um pequeno atraso e a ponta dobrada fica para trás
+      const v = my < 70 ? (my - 70) / 5 : my > innerHeight - 70 ? (my - innerHeight + 70) / 5 : 0;
+      if (v) scrollBy({ top: v, behavior: 'instant' });
+      const [X, Y] = destino(), ax = ad._x, ay = ad._y;
+      poe(ad, ax + (X - ax) * .4, ay + (Y - ay) * .4);
+      vx = vx * .8 + (ad._x - ax) * .2; vy = vy * .8 + (ad._y - ay) * .2;
+      const vel = Math.hypot(vx, vy);
+      if (vel > 1.5) alvoN = [-vx / vel, -vy / vel];
+      alvoF = .16 + Math.min(.12, vel / 110);
+    }
+    ad.f = calmo ? 0 : ad.f + (alvoF - ad.f) * (ad.mao ? .28 : .2);
+    const q = [ad.n[0] + (alvoN[0] - ad.n[0]) * .16, ad.n[1] + (alvoN[1] - ad.n[1]) * .16], L = Math.hypot(...q);
+    ad.n = L > .05 ? [q[0] / L, q[1] / L] : [-ad.n[1], ad.n[0]];
+    if (ad.mao && preso && Math.abs(ad.f - ultimo) > .012) { ultimo = ad.f; somPuxa(ad.f); }
+    if (!ad.mao && Math.abs(alvoF - ad.f) < .003) { ad.f = alvoF; rodando = false; pinta(ad); return; }
+    pinta(ad);
+    requestAnimationFrame(passo);
+  }
+  const roda = () => { if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
+  ad.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !ad.mao) { alvoF = .1; alvoN = [.7, -.7]; roda(); } });
+  ad.addEventListener('pointerleave', () => { if (!ad.mao) { alvoF = 0; roda(); } });
+  ad.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    try { ad.setPointerCapture(e.pointerId); } catch {}
+    liga();
+    ix = mx = e.clientX; iy = my = e.clientY; dx = ad._x - mx; dy = ad._y - my - scrollY;
+    ad.mao = preso = true; ultimo = ad.f; vx = vy = 0; alvoF = .14;
+    ad.style.zIndex = ++topo;
+    roda();
+  });
+  ad.addEventListener('pointermove', e => {
+    if (!ad.mao) return;
+    mx = e.clientX; my = e.clientY;
+    if (!preso) return;
+    // ainda grudado: a borda oposta levanta e dobra na direção do puxão
+    const X = mx - ix, Y = my - iy, L = Math.hypot(X, Y);
+    if (L > 5) { alvoN = [-X / L, -Y / L]; alvoF = .14 + Math.min(1, L / puxada()) * .34; }
+    if (L >= puxada()) { preso = false; ad.classList.add('solto'); somSolta(); }
+  });
+  const solta = () => {
+    if (!ad.mao) return;
+    ad.mao = false; alvoF = 0;
+    if (!preso) { poe(ad, ...destino()); ad.classList.remove('solto'); cola(ad); somCola(); }
+    roda();
+  };
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) ad.addEventListener(n, solta);
+  ad.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    poe(ad, limita(ad._x + d[0], camada.clientWidth), limita(ad._y + d[1], camada.clientHeight));
+    cola(ad);
+  });
+  ad.img = new Image();
+  ad.img.onload = () => {
+    // pontos do contorno, para a dobra começar na borda do desenho e não na do retângulo
+    try {
+      const c = document.createElement('canvas'), k = 48; c.width = c.height = k;
+      const g = c.getContext('2d'); g.drawImage(ad.img, 0, 0, k, k);
+      const p = g.getImageData(0, 0, k, k).data, l = [];
+      for (let i = 0; i < k * k; i++) if (p[i * 4 + 3] > 120) l.push([(i % k + .5) / k - .5, ((i / k | 0) + .5) / k - .5]);
+      if (l.length) ad.pontos = l;
+    } catch {}
+    arruma();
+  };
+  ad.img.src = `img/adesivos/${ad.dataset.n}.webp`;
+}
+$('arruma').onclick = () => { salvos = {}; grava(CHAVE, salvos); arruma(); };
+const mostraSom = () => { $('som').textContent = som ? 'Som ligado' : 'Som desligado'; $('som').setAttribute('aria-pressed', som); };
+$('som').onclick = () => { som = !som; grava(CHAVE + '-som', som); mostraSom(); somCola(); };
+mostraSom();
+new ResizeObserver(arruma).observe(document.body);
+arruma();
+}
+</script>
+</body>
+</html>
